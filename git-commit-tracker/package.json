@@ -1,0 +1,23 @@
+{
+  "name": "git-commit-tracker",
+  "version": "1.0.0",
+  "description": "Track git commits on Ethereum blockchain",
+  "main": "lib/tracker.js",
+  "bin": {
+    "git-commit-tracker": "./bin/git-commit-tracker.js"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "keywords": ["git", "ethereum", "blockchain", "commits"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.15.0",
+    "dotenv": "^16.0.0",
+    "chalk": "^4.1.2",
+    "inquirer": "^8.2.5",
+    "keytar": "^7.9.0"
+  }
+}
