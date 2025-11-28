@@ -36,6 +36,68 @@
         {
           "indexed": true,
           "internalType": "address",
+          "name": "developer",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes20",
+          "name": "commitHash",
+          "type": "bytes20"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "repoId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "filesChanged",
+          "type": "uint32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "linesAdded",
+          "type": "uint32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "linesRemoved",
+          "type": "uint32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "messageHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "CommitSubmitted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newDifficulty",
+          "type": "uint256"
+        }
+      ],
+      "name": "DifficultyChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
           "name": "sender",
           "type": "address"
         },
@@ -97,56 +159,12 @@
       "inputs": [
         {
           "internalType": "uint256",
-          "name": "",
-          "type": "uint256"
-        }
-      ],
-      "name": "blocks",
-      "outputs": [
-        {
-          "internalType": "uint256",
-          "name": "blockNumber",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "timestamp",
-          "type": "uint256"
-        },
-        {
-          "internalType": "bytes32",
-          "name": "previousHash",
-          "type": "bytes32"
-        },
-        {
-          "internalType": "bytes32",
-          "name": "blockHash",
-          "type": "bytes32"
-        },
-        {
-          "internalType": "address",
-          "name": "miner",
-          "type": "address"
-        },
-        {
-          "internalType": "uint256",
-          "name": "nonce",
-          "type": "uint256"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "uint256",
           "name": "blockNumber",
           "type": "uint256"
         },
         {
           "internalType": "bytes32",
-          "name": "previousHash",
+          "name": "prevHash",
           "type": "bytes32"
         },
         {
@@ -172,8 +190,68 @@
       "type": "function"
     },
     {
-      "inputs": [],
-      "name": "chainLength",
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "commits",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "developer",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes20",
+          "name": "commitHash",
+          "type": "bytes20"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "repoId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "filesChanged",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "linesAdded",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "linesRemoved",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "messageHash",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "commitsByDeveloper",
       "outputs": [
         {
           "internalType": "uint256",
@@ -267,6 +345,133 @@
       "type": "function"
     },
     {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "index",
+          "type": "uint256"
+        }
+      ],
+      "name": "getCommit",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "developer",
+              "type": "address"
+            },
+            {
+              "internalType": "bytes20",
+              "name": "commitHash",
+              "type": "bytes20"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "repoId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "filesChanged",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "linesAdded",
+              "type": "uint32"
+            },
+            {
+              "internalType": "uint32",
+              "name": "linesRemoved",
+              "type": "uint32"
+            },
+            {
+              "internalType": "bytes32",
+              "name": "messageHash",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct MiniBlockchain.CommitMetadata",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getCommitCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "developer",
+          "type": "address"
+        }
+      ],
+      "name": "getDeveloperCommits",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "developer",
+          "type": "address"
+        }
+      ],
+      "name": "getDeveloperStats",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "commitCount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "linesAdded",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "linesRemoved",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "filesChanged",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
       "inputs": [],
       "name": "getLatestBlock",
       "outputs": [
@@ -324,6 +529,19 @@
           "internalType": "uint256",
           "name": "",
           "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPendingTransactions",
+      "outputs": [
+        {
+          "internalType": "string[]",
+          "name": "",
+          "type": "string[]"
         }
       ],
       "stateMutability": "view",
@@ -409,6 +627,44 @@
     {
       "inputs": [
         {
+          "internalType": "bytes20",
+          "name": "commitHash",
+          "type": "bytes20"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "repoId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "filesChanged",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "linesAdded",
+          "type": "uint32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "linesRemoved",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "messageHash",
+          "type": "bytes32"
+        }
+      ],
+      "name": "submitCommit",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
           "internalType": "string",
           "name": "data",
           "type": "string"
@@ -417,6 +673,63 @@
       "name": "submitTransaction",
       "outputs": [],
       "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "totalFilesChangedByDeveloper",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "totalLinesAddedByDeveloper",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "totalLinesRemovedByDeveloper",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
       "type": "function"
     },
     {
