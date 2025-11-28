@@ -82,21 +82,22 @@ npx hardhat compile
 npx hardhat test
 
 ### Deploy to Sepolia
-# Get Sepolia ETH from faucet
-# https://www.alchemy.com/faucets/ethereum-sepolia
 
-# Configure .env
+#### Get Sepolia ETH from faucet
+ https://www.alchemy.com/faucets/ethereum-sepolia
+
+#### Configure .env
 SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/YOUR_KEY
 PRIVATE_KEY=your_private_key
 ETHERSCAN_API_KEY=your_etherscan_key
 
-# Deploy
+#### Deploy
 npx hardhat run scripts/deploy.cjs --network sepolia
 
-# Verify
+#### Verify
 npx hardhat verify --network sepolia 0xCONTRACT_ADDRESS
 
-## Gas Costs
+##### Gas Costs
 
 | Operation | Gas | Cost (Sepolia) |
 |-----------|-----|----------------|
@@ -140,6 +141,7 @@ For detailed API documentation, see contracts/MiniBlockchain.sol.
 blockchain-in-blockchain/
 ├── contracts/
 │   └── MiniBlockchain.sol        # Smart contract
+├── git-commit-tracker/ # contains the git-commit-tracker cli tool
 ├── test/
 │   └── MiniBlockchain.test.js    # Test suite
 ├── scripts/
@@ -150,6 +152,35 @@ blockchain-in-blockchain/
 ├── hardhat.config.cjs
 ├── DEPLOYMENTS.md                # Deployment history
 └── package.json
+
+## git-commit-tracker CLI tool
+
+### What it does?
+
+- Reads recent commits from local git repository
+- Extracts: commit hash, files changed, lines added/removed, message
+- Allows you to obfuscate message and repo
+- Sends Metadate to v2 MiniBlockchain contract on Sepolia
+
+### Setup
+
+#### Install Globally
+
+cd git-commit-tracker
+npm link
+
+#### Run initial setup
+
+git-commit-tracker setup
+
+Provide: Network, RPC Url, Wallet Private key, Contract address (0xde1929F8a9F7aaeD8e11A00D48e6AE13bC64775a)
+
+#### Usage (from any git repo)
+
+- Preview: git-commit-tracker submit 10 --dry-run
+- Submit last N commits: git-commit-tracker submit N
+- With Obfuscation: git-commit-tracker submit N --obfuscate-message --obfuscate-repo
+- Check Configuration: git-commit-tracker status
 
 ## Links
 
